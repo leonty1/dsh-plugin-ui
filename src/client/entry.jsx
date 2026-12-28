@@ -36,9 +36,9 @@ export function apply(ctx) {
     locale: UI_NS, inject: () => ({ controller: palette, ground, ctx }),
   }, PaletteSettings))
 
-  // `remote.session` is required by the directory's own Host calls, which run
-  // on this injecting context.
-  ctx.inject(['slots', 'modelDirectories', 'sessions', 'remote', 'remote.session'], scope => {
+  // `remote:session` (dotted `remote.session` before 0.4.0) is required by the
+  // directory's own Host calls, which run on this injecting context.
+  ctx.inject(['slots', 'modelDirectories', 'sessions', 'remote', 'remote:session'], scope => {
     const models = scope.modelDirectories
     const sessions = scope.sessions
     scope.slots.inject('conversation.input.model', () => scope.slots.register({
@@ -60,7 +60,7 @@ export function apply(ctx) {
   // signs in through its own browser flow and keeps the official seat.
   if (!('dshDesktop' in globalThis)) return
 
-  ctx.inject(['slots', 'remote', 'remote.account', 'uiWorkspace', 'layout'], scope => {
+  ctx.inject(['slots', 'remote', 'remote:account', 'uiWorkspace', 'layout'], scope => {
     const quickActions = createQuickActionsStore()
     const accountStore = createAccountStore(scope)
     accountStore.start()

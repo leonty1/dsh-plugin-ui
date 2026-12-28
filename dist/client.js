@@ -3700,7 +3700,7 @@ function apply2(ctx) {
     locale: UI_NS,
     inject: () => ({ controller: palette, ground, ctx })
   }, PaletteSettings));
-  ctx.inject(["slots", "modelDirectories", "sessions", "remote", "remote.session"], (scope) => {
+  ctx.inject(["slots", "modelDirectories", "sessions", "remote", "remote:session"], (scope) => {
     const models = scope.modelDirectories;
     const sessions = scope.sessions;
     scope.slots.inject("conversation.input.model", () => scope.slots.register({
@@ -3723,7 +3723,7 @@ function apply2(ctx) {
     }, ModelSelect));
   });
   if (!("dshDesktop" in globalThis)) return;
-  ctx.inject(["slots", "remote", "remote.account", "uiWorkspace", "layout"], (scope) => {
+  ctx.inject(["slots", "remote", "remote:account", "uiWorkspace", "layout"], (scope) => {
     const quickActions = createQuickActionsStore();
     const accountStore = createAccountStore(scope);
     accountStore.start();
